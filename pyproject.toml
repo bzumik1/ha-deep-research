@@ -1,0 +1,55 @@
+[project]
+name = "deep-research"
+version = "0.1.0"
+description = "Home Assistant integration that lets the voice assistant do in-depth web research with any AI model"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+test = [
+    "gazetteer-matcher==1.1.0",
+    "ha-ffmpeg==3.2.2",
+    "hassil==3.13.1",
+    "home-assistant-intents==2026.12.1",
+    "homeassistant==2026.12.2",
+    "mutagen==1.48.1",
+    "mypy==2.5.0",
+    "pymicro-vad==1.0.1",
+    "pypdf==7.4.2",
+    "pyspeex-noise==1.0.2",
+    "pytest-cov==7.1.0",
+    "pytest-homeassistant[bluetooth]==2026.12.2",
+    "ruff==0.17.5",
+]
+[tool.mypy]
+python_version = "3.14"
+strict = true
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "A", "ANN", "ARG", "ASYNC", "B", "C4", "D", "E", "F", "FURB", "G", "I", "LOG", "N",
+    "PERF", "PIE", "PL", "PT", "PTH", "RET", "RUF", "S", "SIM", "SLF", "T20", "TC004",
+    "TRY", "UP", "W",
+]
+ignore = [
+    "ANN401", "ARG001", "ARG002", "ARG005", "D203", "D213", "E501", "PLR0911", "PLR0913", "PLR0917",
+    "PLR2004", "RUF001", "RUF012", "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["homeassistant"]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
