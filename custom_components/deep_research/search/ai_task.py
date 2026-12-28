@@ -28,8 +28,13 @@ class AITaskSearch(SearchProvider):
 
     @override
     async def async_search(self, query: str, language: str) -> list[SearchResult]:
-        """Return the pages that the model found for a query."""
-        model = LanguageModel(self._hass, self._data[CONF_SEARCH_MODEL])
+        """Return the pages that the model found for a query.
+
+        Many models do not use their web search when they must fill in a structure.
+        """
+        model = LanguageModel(
+            self._hass, self._data[CONF_SEARCH_MODEL], structured=False
+        )
         answer = await model.async_generate(
             "search", SEARCH.format(query=query), SEARCH_SCHEMA
         )

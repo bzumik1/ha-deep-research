@@ -137,7 +137,20 @@ async def test_ai_task(hass: HomeAssistant, models: FakeModels) -> None:
         SearchResult(TEST_PAGE, "Test", "Quiet ones")
     ]
     assert models.calls[0].entity_id == SEARCH_MODEL
+    assert models.calls[0].structure is None
     assert "dishwasher" in models.calls[0].instructions
+
+
+async def test_ai_task_never_uses_a_structure(
+    hass: HomeAssistant, models: FakeModels
+) -> None:
+    """Test that a repeated search is not structured either."""
+    models.answers["search"] = ("I found nothing.", '{"pages": []}')
+    provider = create_provider(
+        hass, {"provider": "ai_task", "search_model": SEARCH_MODEL}
+    )
+    assert await provider.async_search("dishwasher", "cs") == []
+    assert [call.structure for call in models.calls] == [None, None]
 
 
 async def test_ai_task_missing(hass: HomeAssistant) -> None:

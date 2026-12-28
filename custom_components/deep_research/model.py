@@ -41,13 +41,21 @@ class LanguageModel:
     a web page cannot make them act.
     """
 
-    def __init__(self, hass: HomeAssistant, entity_id: str, parallel: int = 1) -> None:
-        """Initialize the model."""
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        entity_id: str,
+        parallel: int = 1,
+        *,
+        structured: bool = True,
+    ) -> None:
+        """Initialize the model, which may only support answers in plain text."""
         self.entity_id = entity_id
         self.calls = 0
         self._hass = hass
         self._parallel = asyncio.Semaphore(parallel)
-        self._structured = True
+        self._supports_structured = structured
+        self._structured = structured
 
     async def async_generate(
         self, name: str, instructions: str, schema: probatio.Schema
@@ -78,7 +86,7 @@ class LanguageModel:
                     data = parse_json(data)
                 result: dict[str, Any] = schema(data)
             except HomeAssistantError, TimeoutError, ValueError, probatio.Invalid:
-                self._structured = not structured
+                self._structured = self._supports_structured and not structured
                 raise
             return result
 
