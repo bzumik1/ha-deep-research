@@ -1,0 +1,293 @@
+{
+  "config": {
+    "abort": {
+      "reauth_successful": "The search service works again.",
+      "reconfigure_successful": "The search service was changed.",
+      "single_instance_allowed": "Already configured. Only a single configuration possible."
+    },
+    "error": {
+      "cannot_connect": "The search service cannot be reached or used.",
+      "invalid_auth": "The search service rejected the API key.",
+      "searxng_json_disabled": "The SearXNG server does not return JSON. Add json to search.formats in its settings.yml."
+    },
+    "step": {
+      "user": {
+        "title": "Choose how to search the web",
+        "description": "A research needs a service that finds web pages. The pages themselves are read directly by Home Assistant.",
+        "menu_options": {
+          "ai_task": "AI model with web search",
+          "brave": "Brave Search",
+          "tavily": "Tavily",
+          "searxng": "SearXNG"
+        },
+        "menu_option_descriptions": {
+          "ai_task": "Uses an AI Task entity with web search turned on. No other account is needed.",
+          "brave": "An independent search engine. Needs an API key.",
+          "tavily": "A search service for AI. Needs an API key.",
+          "searxng": "Your own search server. No key is needed."
+        }
+      },
+      "reconfigure": {
+        "title": "Change how to search the web",
+        "description": "Your reports and options stay as they are.",
+        "menu_options": {
+          "ai_task": "AI model with web search",
+          "brave": "Brave Search",
+          "tavily": "Tavily",
+          "searxng": "SearXNG"
+        },
+        "menu_option_descriptions": {
+          "ai_task": "Uses an AI Task entity with web search turned on. No other account is needed.",
+          "brave": "An independent search engine. Needs an API key.",
+          "tavily": "A search service for AI. Needs an API key.",
+          "searxng": "Your own search server. No key is needed."
+        }
+      },
+      "ai_task": {
+        "title": "AI model with web search",
+        "description": "Choose an AI Task entity whose model can search the web. Turn on the web search in the settings of that AI Task first.",
+        "data": {
+          "search_model": "Model for searching"
+        },
+        "data_description": {
+          "search_model": "An inexpensive and fast model is enough, because it only returns the addresses of pages."
+        }
+      },
+      "brave": {
+        "title": "Brave Search",
+        "description": "Create an API key in the Brave Search API dashboard.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The subscription token from api-dashboard.search.brave.com."
+        }
+      },
+      "tavily": {
+        "title": "Tavily",
+        "description": "Create an API key in the Tavily dashboard.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key from app.tavily.com. It starts with tvly-."
+        }
+      },
+      "searxng": {
+        "title": "SearXNG",
+        "description": "The server must return search results as JSON. Add json to search.formats in its settings.yml.",
+        "data": {
+          "url": "URL"
+        },
+        "data_description": {
+          "url": "The address of the server, such as http://192.168.1.10:8080."
+        }
+      },
+      "models": {
+        "title": "Choose the AI models",
+        "description": "Every AI Task entity can be used, no matter who provides its model.",
+        "data": {
+          "research_model": "Model for research",
+          "reading_model": "Model for reading"
+        },
+        "data_description": {
+          "research_model": "Plans the research, judges the evidence and writes the report. Choose the best model you have.",
+          "reading_model": "Reads the pages and writes down what they say. A fast and inexpensive model saves most of the costs. When empty, the model for research is used."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "research_model": "Model for research",
+          "reading_model": "Model for reading",
+          "depth": "Usual depth",
+          "clarify": "Ask for missing details",
+          "speak": "Say the result",
+          "progress_updates": "Say how the research goes",
+          "notify_devices": "Send the report to phones",
+          "max_searches": "Most searches in one research",
+          "max_minutes": "Longest collection of information"
+        },
+        "data_description": {
+          "research_model": "Plans the research, judges the evidence and writes the report. Choose the best model you have.",
+          "reading_model": "Reads the pages and writes down what they say. A fast and inexpensive model saves most of the costs. When empty, the model for research is used.",
+          "depth": "Used when nobody says how thorough the research should be.",
+          "clarify": "The voice assistant may ask up to two questions before the research, such as the budget.",
+          "speak": "What the voice assistant that was asked does when the research is finished.",
+          "progress_updates": "The voice assistant says from time to time what was found so far. It never interrupts a conversation or music.",
+          "notify_devices": "Phones and tablets with the Home Assistant app that get a notification with a link to the report.",
+          "max_searches": "Protects you from high costs of the search service.",
+          "max_minutes": "When the time is up, the report is written from what was found so far."
+        }
+      }
+    }
+  },
+  "selector": {
+    "depth": {
+      "options": {
+        "quick": "Quick",
+        "standard": "Standard",
+        "deep": "Deep"
+      }
+    },
+    "speak": {
+      "options": {
+        "conversation": "Say it and listen to follow-up questions",
+        "announcement": "Only say it",
+        "off": "Stay silent"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "cancel": {
+        "name": "Cancel research"
+      }
+    },
+    "event": {
+      "research": {
+        "name": "Research",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "completed": "Completed",
+              "failed": "Failed"
+            }
+          },
+          "report_id": {
+            "name": "Report ID"
+          },
+          "title": {
+            "name": "Title"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_report": {
+        "name": "Last report"
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "planning": "Planning",
+          "searching": "Searching",
+          "verifying": "Verifying",
+          "writing": "Writing"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "model_failed": {
+      "message": "The model {entity_id} did not return a usable answer: {error}"
+    },
+    "model_missing": {
+      "message": "The model {entity_id} is not available."
+    },
+    "not_loaded": {
+      "message": "Deep Research is not set up or not loaded."
+    },
+    "nothing_found": {
+      "message": "No usable information was found on the web."
+    },
+    "queue_full": {
+      "message": "Too many researches are already waiting."
+    },
+    "report_not_found": {
+      "message": "The report was not found."
+    },
+    "search_auth": {
+      "message": "{service} rejected the API key."
+    },
+    "search_credits": {
+      "message": "The credits of {service} are used up."
+    },
+    "search_failed": {
+      "message": "{service} answered with the error {status}."
+    },
+    "search_model_missing": {
+      "message": "The model for searching {entity_id} does not exist."
+    },
+    "search_rate_limit": {
+      "message": "{service} refuses more searches at the moment."
+    },
+    "search_unreachable": {
+      "message": "{service} cannot be reached."
+    },
+    "searxng_json_disabled": {
+      "message": "The SearXNG server does not return JSON. Add json to search.formats in its settings.yml."
+    },
+    "unexpected": {
+      "message": "The research failed because of an unexpected error. The details are in the log."
+    }
+  },
+  "issues": {
+    "model_missing": {
+      "title": "A model for Deep Research is missing",
+      "description": "These AI Task entities do not exist or are disabled: {models}\n\nEnable them, or choose other models in the options of Deep Research. The model for searching is changed with **Reconfigure**."
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Start research",
+      "description": "Starts an in-depth web research in the background.",
+      "fields": {
+        "question": {
+          "name": "Question",
+          "description": "The complete question with everything that matters, such as the budget or the place."
+        },
+        "depth": {
+          "name": "Depth",
+          "description": "How thorough the research should be. The usual depth from the options is used when empty."
+        },
+        "entity_id": {
+          "name": "Voice assistant",
+          "description": "The voice assistant that says the result."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Cancel research",
+      "description": "Cancels the running and waiting researches.",
+      "fields": {
+        "report_id": {
+          "name": "Report ID",
+          "description": "Cancels only this research."
+        }
+      }
+    },
+    "get_report": {
+      "name": "Get report",
+      "description": "Returns a research with its whole report.",
+      "fields": {
+        "report_id": {
+          "name": "Report ID",
+          "description": "The newest report is returned when empty."
+        }
+      }
+    },
+    "list_reports": {
+      "name": "List reports",
+      "description": "Returns all researches without their whole reports, the newest first."
+    },
+    "delete_report": {
+      "name": "Delete report",
+      "description": "Deletes a research with its report. A running research is cancelled.",
+      "fields": {
+        "report_id": {
+          "name": "Report ID",
+          "description": "The research to delete."
+        }
+      }
+    }
+  }
+}

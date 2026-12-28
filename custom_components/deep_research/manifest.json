@@ -1,0 +1,33 @@
+{
+  "domain": "deep_research",
+  "name": "Deep Research",
+  "after_dependencies": [
+    "assist_satellite",
+    "llm",
+    "mobile_app"
+  ],
+  "categories": [
+    "ai_voice.voice_assistants"
+  ],
+  "codeowners": [
+    "@bzumik1"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "ai_task",
+    "http"
+  ],
+  "documentation": "https://github.com/bzumik1/ha-deep-research",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/bzumik1/ha-deep-research/issues",
+  "loggers": [
+    "pypdf"
+  ],
+  "quality_scale": "platinum",
+  "requirements": [
+    "pypdf==7.4.2"
+  ],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

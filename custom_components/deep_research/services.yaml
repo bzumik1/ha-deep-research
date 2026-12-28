@@ -1,0 +1,41 @@
+start:
+  fields:
+    question:
+      required: true
+      example: Which quiet dishwasher under 600 euros should a family of four buy?
+      selector:
+        text:
+          multiline: true
+    depth:
+      selector:
+        select:
+          options:
+            - quick
+            - standard
+            - deep
+          translation_key: depth
+    entity_id:
+      selector:
+        entity:
+          filter:
+            domain: assist_satellite
+cancel:
+  fields:
+    report_id:
+      example: 01JGXYZ0000000000000000000
+      selector:
+        text:
+get_report:
+  fields:
+    report_id:
+      example: 01JGXYZ0000000000000000000
+      selector:
+        text:
+list_reports:
+delete_report:
+  fields:
+    report_id:
+      required: true
+      example: 01JGXYZ0000000000000000000
+      selector:
+        text:

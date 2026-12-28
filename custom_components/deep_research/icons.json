@@ -1,0 +1,46 @@
+{
+  "entity": {
+    "button": {
+      "cancel": {
+        "default": "mdi:stop-circle-outline"
+      }
+    },
+    "event": {
+      "research": {
+        "default": "mdi:file-document-check-outline"
+      }
+    },
+    "sensor": {
+      "progress": {
+        "default": "mdi:progress-clock"
+      },
+      "status": {
+        "default": "mdi:book-search-outline",
+        "state": {
+          "idle": "mdi:sleep",
+          "planning": "mdi:map-search-outline",
+          "searching": "mdi:web",
+          "verifying": "mdi:scale-balance",
+          "writing": "mdi:pencil-outline"
+        }
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "service": "mdi:book-search-outline"
+    },
+    "cancel": {
+      "service": "mdi:stop-circle-outline"
+    },
+    "get_report": {
+      "service": "mdi:file-document-outline"
+    },
+    "list_reports": {
+      "service": "mdi:format-list-bulleted"
+    },
+    "delete_report": {
+      "service": "mdi:delete-outline"
+    }
+  }
+}

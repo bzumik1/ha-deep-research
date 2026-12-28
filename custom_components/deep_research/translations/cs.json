@@ -1,0 +1,293 @@
+{
+  "config": {
+    "abort": {
+      "reauth_successful": "Vyhledávací služba opět funguje.",
+      "reconfigure_successful": "Vyhledávací služba byla změněna.",
+      "single_instance_allowed": "Již nastaveno. Je možné mít jen jednu konfiguraci."
+    },
+    "error": {
+      "cannot_connect": "Vyhledávací služba není dostupná nebo ji nelze použít.",
+      "invalid_auth": "Vyhledávací služba odmítla klíč API.",
+      "searxng_json_disabled": "Server SearXNG nevrací JSON. Přidejte json do search.formats v jeho souboru settings.yml."
+    },
+    "step": {
+      "user": {
+        "title": "Vyberte, jak hledat na webu",
+        "description": "Výzkum potřebuje službu, která najde webové stránky. Samotné stránky čte přímo Home Assistant.",
+        "menu_options": {
+          "ai_task": "Model AI s hledáním na webu",
+          "brave": "Brave Search",
+          "tavily": "Tavily",
+          "searxng": "SearXNG"
+        },
+        "menu_option_descriptions": {
+          "ai_task": "Použije entitu úlohy AI se zapnutým hledáním na webu. Další účet není potřeba.",
+          "brave": "Nezávislý vyhledávač. Potřebuje klíč API.",
+          "tavily": "Vyhledávací služba pro AI. Potřebuje klíč API.",
+          "searxng": "Vlastní vyhledávací server. Klíč není potřeba."
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit hledání na webu",
+        "description": "Zprávy i možnosti zůstanou beze změny.",
+        "menu_options": {
+          "ai_task": "Model AI s hledáním na webu",
+          "brave": "Brave Search",
+          "tavily": "Tavily",
+          "searxng": "SearXNG"
+        },
+        "menu_option_descriptions": {
+          "ai_task": "Použije entitu úlohy AI se zapnutým hledáním na webu. Další účet není potřeba.",
+          "brave": "Nezávislý vyhledávač. Potřebuje klíč API.",
+          "tavily": "Vyhledávací služba pro AI. Potřebuje klíč API.",
+          "searxng": "Vlastní vyhledávací server. Klíč není potřeba."
+        }
+      },
+      "ai_task": {
+        "title": "Model AI s hledáním na webu",
+        "description": "Vyberte entitu úlohy AI, jejíž model umí hledat na webu. Hledání nejdřív zapněte v nastavení této úlohy AI.",
+        "data": {
+          "search_model": "Model pro hledání"
+        },
+        "data_description": {
+          "search_model": "Stačí levný a rychlý model, protože jen vrací adresy stránek."
+        }
+      },
+      "brave": {
+        "title": "Brave Search",
+        "description": "Klíč API vytvoříte ve správě Brave Search API.",
+        "data": {
+          "api_key": "Klíč API"
+        },
+        "data_description": {
+          "api_key": "Přístupový klíč (subscription token) z api-dashboard.search.brave.com."
+        }
+      },
+      "tavily": {
+        "title": "Tavily",
+        "description": "Klíč API vytvoříte ve správě služby Tavily.",
+        "data": {
+          "api_key": "Klíč API"
+        },
+        "data_description": {
+          "api_key": "Klíč z app.tavily.com. Začíná na tvly-."
+        }
+      },
+      "searxng": {
+        "title": "SearXNG",
+        "description": "Server musí vracet výsledky jako JSON. Přidejte json do search.formats v jeho souboru settings.yml.",
+        "data": {
+          "url": "URL"
+        },
+        "data_description": {
+          "url": "Adresa serveru, například http://192.168.1.10:8080."
+        }
+      },
+      "models": {
+        "title": "Vyberte modely AI",
+        "description": "Použít lze každou entitu úlohy AI bez ohledu na to, kdo její model poskytuje.",
+        "data": {
+          "research_model": "Model pro výzkum",
+          "reading_model": "Model pro čtení"
+        },
+        "data_description": {
+          "research_model": "Plánuje výzkum, posuzuje důkazy a píše zprávu. Vyberte nejlepší model, který máte.",
+          "reading_model": "Čte stránky a zapisuje, co říkají. Rychlý a levný model ušetří většinu nákladů. Když pole zůstane prázdné, použije se model pro výzkum."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti",
+        "data": {
+          "research_model": "Model pro výzkum",
+          "reading_model": "Model pro čtení",
+          "depth": "Obvyklá hloubka",
+          "clarify": "Ptát se na chybějící údaje",
+          "speak": "Říct výsledek nahlas",
+          "progress_updates": "Průběžně říkat, jak výzkum pokračuje",
+          "notify_devices": "Posílat zprávu do telefonů",
+          "max_searches": "Nejvíc hledání v jednom výzkumu",
+          "max_minutes": "Nejdelší sbírání informací"
+        },
+        "data_description": {
+          "research_model": "Plánuje výzkum, posuzuje důkazy a píše zprávu. Vyberte nejlepší model, který máte.",
+          "reading_model": "Čte stránky a zapisuje, co říkají. Rychlý a levný model ušetří většinu nákladů. Když pole zůstane prázdné, použije se model pro výzkum.",
+          "depth": "Použije se, když nikdo neřekne, jak důkladný má výzkum být.",
+          "clarify": "Hlasový asistent se může před výzkumem zeptat nejvýš na dvě věci, třeba na rozpočet.",
+          "speak": "Co udělá hlasový asistent, kterého jste se zeptali, až výzkum skončí.",
+          "progress_updates": "Hlasový asistent občas řekne, co se zatím našlo. Nikdy nepřeruší rozhovor ani hudbu.",
+          "notify_devices": "Telefony a tablety s aplikací Home Assistant, které dostanou oznámení s odkazem na zprávu.",
+          "max_searches": "Chrání před vysokými náklady na vyhledávací službu.",
+          "max_minutes": "Po uplynutí času se zpráva napíše z toho, co se zatím našlo."
+        }
+      }
+    }
+  },
+  "selector": {
+    "depth": {
+      "options": {
+        "quick": "Rychlá",
+        "standard": "Běžná",
+        "deep": "Důkladná"
+      }
+    },
+    "speak": {
+      "options": {
+        "conversation": "Říct a poslouchat doplňující otázky",
+        "announcement": "Jen říct",
+        "off": "Mlčet"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "cancel": {
+        "name": "Zrušit výzkum"
+      }
+    },
+    "event": {
+      "research": {
+        "name": "Výzkum",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "completed": "Dokončen",
+              "failed": "Selhal"
+            }
+          },
+          "report_id": {
+            "name": "ID zprávy"
+          },
+          "title": {
+            "name": "Název"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "last_report": {
+        "name": "Poslední zpráva"
+      },
+      "progress": {
+        "name": "Průběh"
+      },
+      "status": {
+        "name": "Stav",
+        "state": {
+          "idle": "Nečinný",
+          "planning": "Plánuje",
+          "searching": "Hledá",
+          "verifying": "Ověřuje",
+          "writing": "Píše"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "model_failed": {
+      "message": "Model {entity_id} nevrátil použitelnou odpověď: {error}"
+    },
+    "model_missing": {
+      "message": "Model {entity_id} není dostupný."
+    },
+    "not_loaded": {
+      "message": "Hloubkový výzkum není nastavený nebo načtený."
+    },
+    "nothing_found": {
+      "message": "Na webu jsem nenašel žádné použitelné informace."
+    },
+    "queue_full": {
+      "message": "Na dokončení už čeká příliš mnoho výzkumů."
+    },
+    "report_not_found": {
+      "message": "Zpráva nebyla nalezena."
+    },
+    "search_auth": {
+      "message": "Služba {service} odmítla klíč API."
+    },
+    "search_credits": {
+      "message": "Kredit služby {service} je vyčerpaný."
+    },
+    "search_failed": {
+      "message": "Služba {service} odpověděla chybou {status}."
+    },
+    "search_model_missing": {
+      "message": "Model pro hledání {entity_id} neexistuje."
+    },
+    "search_rate_limit": {
+      "message": "Služba {service} teď odmítá další hledání."
+    },
+    "search_unreachable": {
+      "message": "Služba {service} není dostupná."
+    },
+    "searxng_json_disabled": {
+      "message": "Server SearXNG nevrací JSON. Přidejte json do search.formats v jeho souboru settings.yml."
+    },
+    "unexpected": {
+      "message": "Výzkum skončil neočekávanou chybou. Podrobnosti jsou v protokolu."
+    }
+  },
+  "issues": {
+    "model_missing": {
+      "title": "Chybí model pro hloubkový výzkum",
+      "description": "Tyto entity úloh AI neexistují nebo jsou zakázané: {models}\n\nPovolte je, nebo vyberte jiné modely v možnostech hloubkového výzkumu. Model pro hledání se mění volbou **Překonfigurovat**."
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Spustit výzkum",
+      "description": "Spustí na pozadí hloubkový výzkum na webu.",
+      "fields": {
+        "question": {
+          "name": "Otázka",
+          "description": "Úplná otázka se vším, na čem záleží, třeba s rozpočtem nebo místem."
+        },
+        "depth": {
+          "name": "Hloubka",
+          "description": "Jak důkladný má výzkum být. Když pole zůstane prázdné, použije se obvyklá hloubka z možností."
+        },
+        "entity_id": {
+          "name": "Hlasový asistent",
+          "description": "Hlasový asistent, který výsledek řekne."
+        }
+      }
+    },
+    "cancel": {
+      "name": "Zrušit výzkum",
+      "description": "Zruší běžící a čekající výzkumy.",
+      "fields": {
+        "report_id": {
+          "name": "ID zprávy",
+          "description": "Zruší jen tento výzkum."
+        }
+      }
+    },
+    "get_report": {
+      "name": "Získat zprávu",
+      "description": "Vrátí výzkum s celou zprávou.",
+      "fields": {
+        "report_id": {
+          "name": "ID zprávy",
+          "description": "Když pole zůstane prázdné, vrátí se nejnovější zpráva."
+        }
+      }
+    },
+    "list_reports": {
+      "name": "Vypsat zprávy",
+      "description": "Vrátí všechny výzkumy bez celých zpráv, nejnovější první."
+    },
+    "delete_report": {
+      "name": "Smazat zprávu",
+      "description": "Smaže výzkum i se zprávou. Běžící výzkum se zruší.",
+      "fields": {
+        "report_id": {
+          "name": "ID zprávy",
+          "description": "Výzkum, který se má smazat."
+        }
+      }
+    }
+  }
+}
