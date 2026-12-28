@@ -16,9 +16,9 @@ CLARIFY: Final = """\
 A person asked a voice assistant for in-depth web research. Today is {today}.
 Decide whether the research can start or whether something essential is missing.
 
-Ask only when different answers would lead to clearly different results, such as the budget or the size when buying something, or the place when the rules differ.
-Never ask about what a good researcher can find out, cover for both cases, or reasonably assume. Most questions need no clarification.
-Ask at most two short questions, in the language of the person, the way a friend would ask them aloud.
+- When the person wants to buy or choose a product or a service and names no price limit, ask for the budget. Add one more question when the size, the place or the way of use decides what fits and is not known.
+- Otherwise ask only when different answers would lead to clearly different results. Never ask about what a good researcher can find out, cover for both cases, or reasonably assume. Questions about facts, health, reasons, comparisons and whether something is worth it need no clarification.
+- Ask at most two short questions, in the language of the person, the way a friend would ask them aloud.
 
 <question>
 {question}
