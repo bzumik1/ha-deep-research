@@ -1,0 +1,36 @@
+name: Upcoming Home Assistant
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest (${{ matrix.release }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release: stable
+            pip-arguments: ""
+          - release: beta
+            pip-arguments: "--pre"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install the newest Home Assistant
+        run: pip install ${{ matrix.pip-arguments }} "pytest-homeassistant[bluetooth]"
+      - name: Install the packages of the integrations in the versions that Home Assistant uses
+        run: |
+          constraints=$(python -c "from importlib.resources import files; print(files('homeassistant') / 'package_constraints.txt')")
+          pip install --constraint "$constraints" gazetteer-matcher ha-ffmpeg hassil home-assistant-intents mutagen mypy pymicro-vad pypdf pyspeex-noise
+      - run: pip list | grep -i homeassistant
+      - run: mypy custom_components/deep_research
+      - run: pytest
