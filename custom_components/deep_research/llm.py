@@ -59,9 +59,11 @@ class StartResearchTool(ResearchTool):
                 "question",
                 description=(
                     "The complete question in the language of the user. The research "
-                    "does not know this conversation or the home, so include every "
-                    "detail that the user mentioned, such as the budget, the size, the "
-                    "place and the preferences."
+                    "does not know this conversation, so include every detail that the "
+                    "user mentioned in it, such as the budget, the size and the "
+                    "preferences. The question is sent to the internet. Never add "
+                    "anything that the user did not say: no wishes of your own, no town "
+                    "or address, and no names of people, rooms or devices from the home."
                 ),
             ): str,
             probatio.Optional(

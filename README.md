@@ -235,7 +235,7 @@ The number of searches, pages and statements is in the `statistics` of every rep
 
 ## Privacy
 
-- The question is sent to the providers of your models and the searches to your search service. Say only what they may know.
+- The question is sent to the providers of your models and the searches to your search service. Say only what they may know. The conversation agent is told not to add anything about your home that you did not say, but it is a language model and can make a mistake. The question of every report shows what was sent.
 - Home Assistant opens the pages directly, so the websites see the address of your home, as when you browse the web.
 - The integration opens only addresses on the public internet. A page or a search result cannot lead it to a device in your home.
 - The reports are stored in Home Assistant in the file `.storage/deep_research.researches`, which is part of your backups. Diagnostics contain no questions and no reports.
