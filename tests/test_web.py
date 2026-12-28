@@ -76,7 +76,7 @@ async def test_invalid_address(hass: HomeAssistant, url: str) -> None:
         ("224.0.0.1", False),
         ("fe80::1%eth0", False),
         ("::ffff:192.168.1.10", False),
-        ("100.79.2.9", False),
+        ("100.64.0.1", False),
     ],
 )
 def test_public_address(address: str, public: bool) -> None:
