@@ -42,7 +42,7 @@ REPORT_SCHEMA = probatio.Schema({probatio.Required(ATTR_REPORT_ID): cv.string})
 
 
 @callback
-def _async_get_manager(hass: HomeAssistant) -> ResearchManager:
+def async_get_manager(hass: HomeAssistant) -> ResearchManager:
     """Return the manager of the loaded entry."""
     entries: list[DeepResearchConfigEntry] = hass.config_entries.async_loaded_entries(
         DOMAIN
@@ -56,7 +56,7 @@ def _async_get_manager(hass: HomeAssistant) -> ResearchManager:
 
 async def _async_start(call: ServiceCall) -> ServiceResponse:
     """Start a research."""
-    record = await _async_get_manager(call.hass).async_start(
+    record = await async_get_manager(call.hass).async_start(
         call.data[ATTR_QUESTION],
         call.data.get(ATTR_DEPTH),
         call.data.get(ATTR_ENTITY_ID),
@@ -66,12 +66,12 @@ async def _async_start(call: ServiceCall) -> ServiceResponse:
 
 async def _async_cancel(call: ServiceCall) -> None:
     """Cancel one research or all of them."""
-    await _async_get_manager(call.hass).async_cancel(call.data.get(ATTR_REPORT_ID))
+    await async_get_manager(call.hass).async_cancel(call.data.get(ATTR_REPORT_ID))
 
 
 async def _async_get_report(call: ServiceCall) -> ServiceResponse:
     """Return a research with its whole report."""
-    manager = _async_get_manager(call.hass)
+    manager = async_get_manager(call.hass)
     record: Record | None
     if report_id := call.data.get(ATTR_REPORT_ID):
         record = manager.records.get(report_id)
@@ -91,13 +91,13 @@ async def _async_get_report(call: ServiceCall) -> ServiceResponse:
 
 async def _async_list_reports(call: ServiceCall) -> ServiceResponse:
     """Return all researches, the newest first."""
-    records = _async_get_manager(call.hass).records.values()
+    records = async_get_manager(call.hass).records.values()
     return {"reports": [record.summary() for record in reversed(records)]}
 
 
 async def _async_delete_report(call: ServiceCall) -> None:
     """Delete a research with its report."""
-    await _async_get_manager(call.hass).async_delete(call.data[ATTR_REPORT_ID])
+    await async_get_manager(call.hass).async_delete(call.data[ATTR_REPORT_ID])
 
 
 @callback

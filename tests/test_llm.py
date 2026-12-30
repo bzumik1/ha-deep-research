@@ -72,6 +72,36 @@ async def test_not_loaded(
     assert async_get_tools(hass, context, LLM_API_ASSIST) is None
 
 
+async def test_conversation_continues_after_reload(
+    hass: HomeAssistant, manager: ResearchManager, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test that the tools kept by a conversation work after a reload."""
+    context = LLMContext(
+        platform="test",
+        context=Context(),
+        language="en",
+        assistant="conversation",
+        device_id=None,
+    )
+    offered = async_get_tools(hass, context, LLM_API_ASSIST)
+    assert offered is not None
+    start = next(tool for tool in offered.tools if tool.name == START)
+    request = ToolInput(START, {"question": QUESTION, "details_confirmed": True})
+
+    reloaded = await reload(hass, mock_config_entry)
+    assert reloaded is not manager
+    result = await start.async_call(hass, request, context)
+    assert result.data["status"] == "started"
+    await finish(hass)
+    assert manager.records == {}
+    assert len(reloaded.completed) == 1
+
+    await hass.config_entries.async_unload(mock_config_entry.entry_id)
+    with pytest.raises(HomeAssistantError) as error:
+        await start.async_call(hass, request, context)
+    assert error.value.translation_key == "not_loaded"
+
+
 async def test_start(
     hass: HomeAssistant, manager: ResearchManager, satellite_device: str
 ) -> None:

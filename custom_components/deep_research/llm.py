@@ -16,10 +16,9 @@ from homeassistant.helpers.llm import (
     ToolResult,
 )
 
-from . import DeepResearchConfigEntry
 from .const import DOMAIN, Depth
 from .delivery import satellite_of_device
-from .manager import ResearchManager
+from .services import async_get_manager
 
 MAX_REPORT_LENGTH = 16000
 MAX_TITLES = 10
@@ -29,10 +28,6 @@ class ResearchTool(Tool):
     """A tool that works with the researches."""
 
     integration = DOMAIN
-
-    def __init__(self, manager: ResearchManager) -> None:
-        """Initialize the tool."""
-        self._manager = manager
 
 
 class StartResearchTool(ResearchTool):
@@ -90,7 +85,7 @@ class StartResearchTool(ResearchTool):
         """Start a research or ask for the missing details."""
         arguments = tool_input.tool_args
         question: str = arguments["question"]
-        manager = self._manager
+        manager = async_get_manager(hass)
         if manager.asks_for_details and not arguments.get("details_confirmed"):
             questions = await manager.async_clarify(question)
             if questions:
@@ -155,7 +150,7 @@ class GetResearchTool(ResearchTool):
         self, hass: HomeAssistant, tool_input: ToolInput, llm_context: LLMContext
     ) -> ToolResult:
         """Return the state and the best matching report."""
-        manager = self._manager
+        manager = async_get_manager(hass)
         data: dict[str, Any] = {
             "running": [
                 {"question": record.question, "status": record.status.value}
@@ -194,7 +189,7 @@ class CancelResearchTool(ResearchTool):
         self, hass: HomeAssistant, tool_input: ToolInput, llm_context: LLMContext
     ) -> ToolResult:
         """Cancel everything."""
-        cancelled = await self._manager.async_cancel()
+        cancelled = await async_get_manager(hass).async_cancel()
         return ToolResult(data={"cancelled": [record.question for record in cancelled]})
 
 
@@ -203,16 +198,8 @@ def async_get_tools(
     hass: HomeAssistant, llm_context: LLMContext, api_id: str
 ) -> LLMTools | None:
     """Return the tools for the Assist API."""
-    entries: list[DeepResearchConfigEntry] = hass.config_entries.async_loaded_entries(
-        DOMAIN
-    )
-    if api_id != LLM_API_ASSIST or not entries:
+    if api_id != LLM_API_ASSIST or not hass.config_entries.async_loaded_entries(DOMAIN):
         return None
-    manager = entries[0].runtime_data
     return LLMTools(
-        tools=[
-            StartResearchTool(manager),
-            GetResearchTool(manager),
-            CancelResearchTool(manager),
-        ]
+        tools=[StartResearchTool(), GetResearchTool(), CancelResearchTool()]
     )
