@@ -1,6 +1,6 @@
 [project]
 name = "deep-research"
-version = "0.1.0"
+version = "0.1.1"
 description = "Home Assistant integration that lets the voice assistant do in-depth web research with any AI model"
 requires-python = ">=3.14.2"
 
